@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Альберт Эйнштейн - Люди, изменившие мир</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="person-style.css">
+</head>
+<body>
+    <button id="lang-toggle" class="lang-toggle">EN</button>
+    
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="back-link" data-i18n="back-list">← Назад к списку</a>
+            <h1 class="header-title" data-i18n="einstein-title">Альберт Эйнштейн</h1>
+        </div>
+    </header>
+
+    <main class="person-detail">
+        <div class="container">
+            <div class="person-detail-content">
+                <div class="person-detail-image">
+                    <img src="images/einstein.jpg" alt="Альберт Эйнштейн" class="detail-photo">
+                </div>
+                <div class="person-detail-info">
+                    <h2 class="detail-title" data-i18n="biography">Биография</h2>
+                    <div class="detail-text">
+                        <p data-i18n="einstein-bio1">Альберт Эйнштейн родился 14 марта 1879 года в Ульме, Германия. С детства проявлял интерес к математике и физике. В 1905 году опубликовал четыре революционные работы, включая специальную теорию относительности.</p>
+                        
+                        <p data-i18n="einstein-bio2">В 1915 году Эйнштейн завершил общую теорию относительности, которая изменила понимание пространства, времени и гравитации. В 1921 году получил Нобелевскую премию по физике за объяснение фотоэффекта.</p>
+                        
+                        <p data-i18n="einstein-bio3">В 1933 году Эйнштейн эмигрировал в США из-за прихода к власти нацистов. Работал в Принстонском институте перспективных исследований до своей смерти в 1955 году.</p>
+                        
+                        <h3 data-i18n="achievements">Основные достижения</h3>
+                        <ul>
+                            <li data-i18n="einstein-achieve1">Создание специальной теории относительности (E=mc²)</li>
+                            <li data-i18n="einstein-achieve2">Разработка общей теории относительности</li>
+                            <li data-i18n="einstein-achieve3">Нобелевская премия по физике 1921 года</li>
+                            <li data-i18n="einstein-achieve4">Фундаментальные работы по квантовой механике</li>
+                            <li data-i18n="einstein-achieve5">Влияние на развитие ядерной физики</li>
+                        </ul>
+                        
+                        <h3 data-i18n="influence">Влияние на мир</h3>
+                        <p data-i18n="einstein-influence">Альберт Эйнштейн кардинально изменил наше понимание Вселенной. Его теории относительности лежат в основе современной физики, GPS-навигации и понимания черных дыр. Эйнштейн показал, что пространство и время взаимосвязаны, а материя может превращаться в энергию. Его работы заложили основу для развития квантовой механики и ядерной физики.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интересный факт -->
+            <div class="interesting-fact">
+                <h3 data-i18n="interesting-fact">Интересный факт</h3>
+                <p data-i18n="einstein-fact">Интересный факт: Эйнштейн получил Нобелевскую премию не за теорию относительности, а за объяснение фотоэффекта. Он также известен своей знаменитой формулой E=mc².</p>
+            </div>
+
+            <!-- Почему именно он изменил мир -->
+            <div class="why-changed">
+                <h3 data-i18n="why-changed-world">Почему именно он изменил мир</h3>
+                <p data-i18n="einstein-why">Эйнштейн изменил мир, революционизировав понимание Вселенной. Его теории изменили представления о пространстве, времени и материи. Без его работ не было бы GPS, ядерной энергетики и многих современных технологий. Эйнштейн показал, что человеческий разум способен постичь самые глубокие тайны Вселенной.</p>
+            </div>
+
+            <!-- Хронология -->
+            <div class="timeline">
+                <h3 data-i18n="timeline">Хронология</h3>
+                <div class="timeline-item">
+                    <span class="timeline-year">1905</span>
+                    <div class="timeline-content">
+                        <strong data-i18n="einstein-timeline1">1905 - Год чудес: публикация 4 революционных работ</strong>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1915</span>
+                    <div class="timeline-content">
+                        <strong data-i18n="einstein-timeline2">1915 - Завершение общей теории относительности</strong>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1921</span>
+                    <div class="timeline-content">
+                        <strong data-i18n="einstein-timeline3">1921 - Нобелевская премия по физике</strong>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-year">1933</span>
+                    <div class="timeline-content">
+                        <strong data-i18n="einstein-timeline4">1933 - Эмиграция в США</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button id="back-to-top" class="back-to-top" data-i18n="back-to-top">⬆️</button>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-i18n="footer-text">&copy; 2026 Итоговый проект</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

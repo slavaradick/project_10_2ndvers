@@ -1,0 +1,520 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #e7e9ea;
+    background: #000000;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Header */
+.header {
+    background: #000000;
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 1px solid #2f3336;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.project-info {
+    font-size: 1.1rem;
+    color: #71767a;
+    margin-bottom: 15px;
+    font-weight: 500;
+    animation: slideIn 0.9s ease-out;
+}
+
+.header-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+    animation: slideIn 1s ease-out;
+}
+
+.header-subtitle {
+    font-size: 1.5rem;
+    color: #71767a;
+    margin-bottom: 20px;
+    animation: slideIn 1.2s ease-out;
+}
+
+.author-info {
+    font-size: 1rem;
+    color: #71767a;
+    margin-top: 20px;
+    font-style: italic;
+    animation: slideIn 1.3s ease-out;
+}
+
+/* Language toggle button */
+.lang-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background: #16181c;
+    border: 1px solid #2f3336;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.lang-toggle:hover {
+    background: #1d9bf0;
+    border-color: #1d9bf0;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .lang-toggle {
+        top: 15px;
+        right: 15px;
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Main */
+.main {
+    padding: 60px 0;
+    background: #000000;
+}
+
+.people-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+/* Person Card - горизонтальная плашка */
+.person-card {
+    display: flex;
+    background: #16181c;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    opacity: 0;
+    transform: translateX(-100px);
+    animation: slideInLeft 0.8s ease-out forwards;
+    border: 1px solid #2f3336;
+    min-height: 350px;
+}
+
+/* Шахматный порядок - четные элементы с фото справа */
+.person-card:nth-child(even) {
+    flex-direction: row-reverse;
+    transform: translateX(100px);
+    animation: slideInRight 0.8s ease-out forwards;
+}
+
+.person-card:nth-child(1) { animation-delay: 0.1s; border-left: 4px solid #1d9bf0; }
+.person-card:nth-child(2) { animation-delay: 0.2s; border-right: 4px solid #1d9bf0; border-left: none; }
+.person-card:nth-child(3) { animation-delay: 0.3s; border-left: 4px solid #1d9bf0; }
+.person-card:nth-child(4) { animation-delay: 0.4s; border-right: 4px solid #1d9bf0; border-left: none; }
+.person-card:nth-child(5) { animation-delay: 0.5s; border-left: 4px solid #1d9bf0; }
+.person-card:nth-child(6) { animation-delay: 0.6s; border-right: 4px solid #1d9bf0; border-left: none; }
+.person-card:nth-child(7) { animation-delay: 0.7s; border-left: 4px solid #1d9bf0; }
+
+.person-card:hover {
+    transform: translateX(10px) translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 50px rgba(29, 155, 240, 0.2);
+    background: #1c1f23;
+    border-color: #1d9bf0;
+}
+
+.person-card:nth-child(even):hover {
+    transform: translateX(-10px) translateY(-5px) scale(1.02);
+}
+
+.person-image {
+    width: 400px;
+    min-width: 400px;
+    height: 350px;
+    overflow: hidden;
+    position: relative;
+    background: #1c1f23;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.person-card:hover .photo {
+    transform: scale(1.15);
+}
+
+.person-content {
+    flex: 1;
+    padding: 50px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.person-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+}
+
+.person-card:hover .person-name {
+    color: #1d9bf0;
+}
+
+.person-description {
+    font-size: 1.2rem;
+    color: #71767a;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.person-link {
+    display: inline-block;
+    color: #1d9bf0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.person-card:hover .person-link {
+    transform: translateX(10px);
+    color: #1a8cd8;
+}
+
+/* Footer */
+.footer {
+    background: #000000;
+    padding: 40px 0;
+    text-align: center;
+    color: #71767a;
+    border-top: 1px solid #2f3336;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .container {
+        padding: 0 25px;
+    }
+    
+    .header-title {
+        font-size: 2.5rem;
+    }
+    
+    .header-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .project-info {
+        font-size: 0.95rem;
+    }
+    
+    .author-info {
+        font-size: 0.9rem;
+    }
+    
+    .person-card {
+        flex-direction: column !important;
+        min-height: auto;
+    }
+    
+    .person-card:nth-child(even) {
+        flex-direction: column !important;
+    }
+    
+    .person-image {
+        width: 100%;
+        height: 350px;
+        min-width: 100%;
+    }
+    
+    .person-content {
+        padding: 35px 30px;
+    }
+    
+    .person-name {
+        font-size: 2rem;
+    }
+    
+    .person-description {
+        font-size: 1.1rem;
+    }
+    
+    .person-card {
+        border-left: 4px solid #1d9bf0 !important;
+        border-right: none !important;
+    }
+    
+    .person-card:hover {
+        transform: translateX(5px) translateY(-5px) scale(1.01) !important;
+    }
+}
+
+/* Кнопка "Наверх" */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #1d9bf0 0%, #0d8bd9 100%);
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: 0 8px 25px rgba(29, 155, 240, 0.4),
+                0 0 0 0 rgba(29, 155, 240, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    animation: bounceIn 0.6s ease-out;
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #1a8cd8 0%, #0a7bc7 100%);
+    transform: translateY(-8px) scale(1.1);
+    box-shadow: 0 12px 35px rgba(29, 155, 240, 0.6),
+                0 0 0 10px rgba(29, 155, 240, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+.back-to-top:active {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(29, 155, 240, 0.5);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.3);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.1);
+    }
+    70% {
+        transform: translateY(5px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 12px 35px rgba(29, 155, 240, 0.6),
+                    0 0 0 0 rgba(29, 155, 240, 0.4);
+    }
+    50% {
+        box-shadow: 0 12px 35px rgba(29, 155, 240, 0.8),
+                    0 0 0 8px rgba(29, 155, 240, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Блок "О проекте" */
+.about-project {
+    background: #16181c;
+    border-radius: 20px;
+    padding: 50px;
+    margin: 60px 0;
+    border: 1px solid #2f3336;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.about-project h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.about-project h3 {
+    font-size: 1.8rem;
+    color: #1d9bf0;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.about-project p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #e7e9ea;
+    margin-bottom: 20px;
+}
+
+/* Блок "Источники" */
+.sources {
+    background: #16181c;
+    border-radius: 20px;
+    padding: 50px;
+    margin: 60px 0;
+    border: 1px solid #2f3336;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.sources h2 {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.sources ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sources li {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #e7e9ea;
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.sources li::before {
+    content: '📚';
+    position: absolute;
+    left: 0;
+}
+
+.sources a {
+    color: #1d9bf0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.sources a:hover {
+    color: #1a8cd8;
+    text-decoration: underline;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .about-project,
+    .sources {
+        padding: 30px 25px;
+        margin: 40px 0;
+    }
+    
+    .about-project h2,
+    .sources h2 {
+        font-size: 2rem;
+    }
+    
+    .about-project h3 {
+        font-size: 1.5rem;
+    }
+    
+    .about-project p,
+    .sources li {
+        font-size: 1rem;
+    }
+}
